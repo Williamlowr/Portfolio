@@ -1,4 +1,15 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+// Minimal request/response types for the Vercel Node runtime (avoids depending on @vercel/node just for types)
+interface VercelRequest {
+  method?: string;
+  body: { messages?: unknown };
+}
+interface VercelResponse {
+  status(code: number): VercelResponse;
+  json(body: unknown): VercelResponse;
+  setHeader(name: string, value: string): void;
+  write(chunk: string): boolean;
+  end(): void;
+}
 import { PROMPT } from "./prompt.js";
 
 // List of models to try, in order
@@ -10,7 +21,7 @@ const MODELS = [
 ];
 
 // Function to attempt a chat completion with a specific model, move on if rate limit/quota error
-async function tryModel(model: string, messages: any[]) {
+async function tryModel(model: string, messages: unknown[]) {
   const response = await fetch(
     "https://openrouter.ai/api/v1/chat/completions",
     {

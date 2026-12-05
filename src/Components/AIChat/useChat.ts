@@ -45,6 +45,7 @@ export async function sendMessage(
           onChunk(fullMessage); 
         }
       } catch {
+        // Ignore partial or non-JSON stream lines
       }
     }
   }
